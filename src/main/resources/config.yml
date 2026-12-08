@@ -1,0 +1,51 @@
+# EPKingdoms configuration. Times are in hours or days as named.
+
+kingdoms:
+  name-min-length: 3
+  name-max-length: 16
+  invite-expire-minutes: 10
+  # Hours a player must wait after leaving (or being kicked from) a kingdom before joining another.
+  join-cooldown-hours: 24
+  cooldown-applies-to-kicked: true
+  # After the King runs /kingdom disband <name>, locks and claims hold for this long, then dissolve.
+  disband-grace-hours: 48
+  # If the King hasn't logged in for this many days, the crown passes to the longest-serving active Lord,
+  # or the longest-serving active member if there are no Lords.
+  king-inactive-days: 14
+  # If every member is inactive for this many days, the kingdom starts falling (same as a disband).
+  kingdom-inactive-days: 30
+
+mobs:
+  # Entity types that can be claimed with /kingdom claim. Unknown names are ignored (safe across versions).
+  claimable: [VILLAGER, HORSE, DONKEY, MULE, CAMEL, HAPPY_GHAST]
+  # Which of the above count as mounts: capped per kingdom, and damageable only while a member rides them.
+  mounts: [HORSE, DONKEY, MULE, CAMEL, HAPPY_GHAST]
+  mount-cap: 40
+  # Seconds a mount stays damageable after its kingdom rider gets off (stops dismount-to-go-invulnerable).
+  dismount-damage-window-seconds: 10
+  # Outsiders can still trade with claimed villagers (keeps Market District shops working).
+  allow-outsider-villager-trading: true
+
+locks:
+  # Containers: outsiders can't open, break, or pull items out with hoppers.
+  # '#name' = vanilla block tag, '*SUFFIX' = every material ending in SUFFIX (safe across versions).
+  containers: [CHEST, TRAPPED_CHEST, BARREL, '#shulker_boxes', FURNACE, BLAST_FURNACE, SMOKER, HOPPER,
+               DROPPER, DISPENSER, BREWING_STAND, LECTERN, CRAFTER, CHISELED_BOOKSHELF, DECORATED_POT,
+               '*COPPER_CHEST', '*_SHELF']
+  # Doors: outsiders can't open or break them, break the block under them, or place redstone next to them.
+  # Available: '#doors', '#trapdoors', '#fence_gates'. Use [] to lock none of them.
+  doors: ['#trapdoors']
+  # Workstations: outsiders can't break them (protects villager jobs). Using them is still allowed.
+  stations: [COMPOSTER, FLETCHING_TABLE, GRINDSTONE, LOOM, SMITHING_TABLE, STONECUTTER, CARTOGRAPHY_TABLE,
+             CAULDRON, WATER_CAULDRON, LAVA_CAULDRON, POWDER_SNOW_CAULDRON]
+
+dragon-egg:
+  # The egg (or a shulker box / bundle holding it) can't go into a locked container.
+  block-in-locked-containers: true
+  # Optional: also block ender chests (leave false if another plugin already does this).
+  block-in-ender-chests: false
+
+chat:
+  enabled: true
+  king-mark: '***'
+  lord-mark: '**'

@@ -1,0 +1,14 @@
+-d
+/tmp/chk
+stubs/me/clip/placeholderapi/expansion/PlaceholderExpansion.java
+src/main/java/net/empirespierce/kingdoms/ChatListener.java
+src/main/java/net/empirespierce/kingdoms/LockService.java
+src/main/java/net/empirespierce/kingdoms/Settings.java
+src/main/java/net/empirespierce/kingdoms/EntityListener.java
+src/main/java/net/empirespierce/kingdoms/KingdomsExpansion.java
+src/main/java/net/empirespierce/kingdoms/BlockListener.java
+src/main/java/net/empirespierce/kingdoms/KingdomManager.java
+src/main/java/net/empirespierce/kingdoms/KingdomsPlugin.java
+src/main/java/net/empirespierce/kingdoms/PapiHook.java
+src/main/java/net/empirespierce/kingdoms/KingdomCommand.java
+src/main/java/net/empirespierce/kingdoms/Kingdom.java

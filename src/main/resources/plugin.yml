@@ -1,0 +1,21 @@
+name: EPKingdoms
+version: 1.0.2
+main: net.empirespierce.kingdoms.KingdomsPlugin
+api-version: '1.21'
+author: Empires Pierce
+description: Kingdoms without land claims. Auto-locked storage, doors and workstations, plus claimable villagers and mounts.
+softdepend: [PlaceholderAPI, NotBounties]
+
+commands:
+  kingdom:
+    description: Kingdom commands
+    usage: /kingdom help
+    aliases: [k, kingdoms]
+
+permissions:
+  epkingdoms.use:
+    description: Use kingdom commands
+    default: true
+  epkingdoms.admin:
+    description: Admin bypass, inspect, rename, force-disband, reload
+    default: op
