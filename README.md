@@ -24,6 +24,7 @@ Kingdoms without land claims, for Empires Pierce III. It replaces Chest Lock and
 ## Changes in 1.0.1
 - BetterHorses: claimed horses keep counting toward the cap while stored as a saddle, and are claimed again when spawned from it.
 - Doors and fence gates are no longer locked by default (`locks.doors` in config.yml).
+- Kingdom join cooldown after disbanding, reduced to 0 for single-person kingdoms
 
 ## Performance notes
 - There's no database and no lock data in memory. Locks are stored on the blocks and mobs themselves (and in chunk data for doors and workstations), so they save and load with the world.
@@ -36,17 +37,3 @@ Kingdoms without land claims, for Empires Pierce III. It replaces Chest Lock and
 2. In NotBounties' config, under its teams / placeholder comparison setting, use `%epk_team%`. Kingdom-mates then can't claim each other's bounties. Players with no kingdom each get a unique value, so two of them don't count as teammates.
 3. `/k bounty whitelist <kingdom>` fills your NotBounties whitelist with that kingdom's members, up to NotBounties' 10-name limit. `blacklist` does the reverse.
 
-## Test on the test server before switch day
-- [ ] Place a chest as a member, then try to open and break it as an outsider. Repeat for a door, trapdoor, gate and lectern.
-- [ ] Hopper under a locked chest, placed by an outsider, should pull nothing. Hopper placed by a member should work.
-- [ ] Hopper minecart under a locked chest: the outsider's pulls nothing, the member's works.
-- [ ] Pistons pushing or pulling a locked door's support block, and pushing a locked shulker box.
-- [ ] Outsider placing a chest next to a locked chest (should be refused), and placing a button next to a locked iron door (should be refused).
-- [ ] Claim a horse and a happy ghast. Outsider can't ride or hurt them. Member rides, enemy hits the mount (should take damage). Member gets off, mount stays damageable for 10s, then stops.
-- [ ] Claimed villager: outsider can trade but not name-tag or push into a boat. Lightning doesn't turn it into a witch.
-- [ ] Dragon egg into a locked chest by click, shift-click, number key, drag, hopper, and inside a shulker box: all refused.
-- [ ] BetterHorses: `/horse despawn` a claimed horse. `/k info` should still count it, and the saddle message should say it stays claimed. Then `/horse spawn`: the horse should be claimed again and the count shouldn't go up.
-- [ ] Copper golems taking items from a locked copper chest (behaviour unknown, check this).
-- [ ] Disband: locks hold, `cancel` works, and after the grace period (set it to 0 for the test) locks are gone.
-- [ ] Chat prefix with your chat or Discord plugins installed.
-- [ ] Bedrock (Geyser): opening, claiming and riding.
